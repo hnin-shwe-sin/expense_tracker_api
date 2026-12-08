@@ -14,4 +14,6 @@ Route::prefix('categories')->name('category.')->group(function () {
 Route::prefix('transactions')->name('transaction')->group(function () {
     Route::get('/', [TransactionController::class, 'index'])->name('index');
     Route::post('/', [TransactionController::class, 'store'])->name('store');
+    Route::patch('/{transaction}', [TransactionController::class, 'update'])->name('update');
+    Route::delete('/{transaction}', [TransactionController::class, 'destroy'])->name('destroy');
 });
